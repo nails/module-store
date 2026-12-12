@@ -10,7 +10,7 @@ class Product extends Base
     const CONFIG_MODEL_PROVIDER      = Constants::MODULE_SLUG;
     const CONFIG_SIDEBAR_GROUP       = 'Store';
     const CONFIG_SIDEBAR_ICON        = 'fa-shopping-cart';
-    const CONFIG_EDIT_FIELDSET_ORDER = [
+    const CONFIG_EDIT_TAB_ORDER = [
         'Details',
         'Listing',
         'Categories',
