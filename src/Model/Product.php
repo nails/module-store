@@ -2,7 +2,9 @@
 
 namespace Nails\Store\Model;
 
+use Nails\Common\Factory\Model\Field;
 use Nails\Common\Model\Base;
+use Nails\Factory;
 use Nails\Store\Constants;
 
 class Product extends Base
@@ -100,17 +102,17 @@ class Product extends Base
         //  Downloads
         $aFields['is_digital']
             ->setInfo('Customers will be sent an email with a download link for digital products')
-            ->setFieldset('Downloads')
+            ->setTab('Downloads')
             ->setAllowNull(false);
 
-        $aFields['downloads'] = (object) [
-            'key'        => 'downloads',
-            'label'      => 'Downloads',
-            'type'       => 'cdn_object_picker_multi_with_label',
-            'allow_null' => true,
-            'validation' => [],
-            'fieldset'   => 'Downloads',
-        ];
+        /** @var Field $downloads */
+        $downloads = Factory::factory('ModelField');
+        $aFields['downloads'] = $downloads
+            ->setKey('downloads')
+            ->setLabel('Downloads')
+            ->setType('cdn_object_picker_multi_with_label')
+            ->setAllowNull(true)
+            ->setTab('Downloads');
 
         //  Categories
         $aFields['category_id']
@@ -118,73 +120,73 @@ class Product extends Base
             ->setClass('js-store-searcher')
             ->setInfo('The product\'s primary category defines its URL, e.g. <code>/category-name/product-name</code>')
             ->setData(['api' => 'category'])
-            ->setFieldset('Categories');
+            ->setTab('Categories');
 
-        $aFields['categories'] = (object) [
-            'key'        => 'categories',
-            'label'      => 'Secondary Categories',
-            'info'       => 'Product will also appear in secondary categories',
-            'type'       => 'text',
-            'class'      => 'js-store-searcher',
-            'data'       => [
+        /** @var Field $categories */
+        $categories = Factory::factory('ModelField');
+        $aFields['categories'] = $categories
+            ->setKey('categories')
+            ->setLabel('Secondary Categories')
+            ->setInfo('Product will also appear in secondary categories')
+            ->setType('text')
+            ->setClass('js-store-searcher')
+            ->setData([
                 'api'      => 'category',
                 'multiple' => true,
-            ],
-            'allow_null' => true,
-            'validation' => [],
-            'fieldset'   => 'Categories',
-        ];
+            ])
+            ->setAllowNull(true)
+            ->setTab('Categories');
 
         //  Inventory
         $aFields['sku']
-            ->setFieldset('Inventory')
+            ->setTab('Inventory')
             ->setLabel('SKU')
             ->setInfo('This is the unique identifier for your product in your store');
 
         $aFields['status']
-            ->setFieldset('Inventory');
+            ->setTab('Inventory');
 
         $aFields['stock_level']
-            ->setFieldset('Inventory');
+            ->setTab('Inventory');
 
         $aFields['lead_time']
-            ->setFieldset('Inventory')
+            ->setTab('Inventory')
             ->setInfo('The turn around (in days) for your product to be dispatched; applies only to "To Order" items');
 
         //  Listing
         $aFields['is_published']
-            ->setFieldset('Listing')
+            ->setTab('Listing')
             ->setAllowNull(false);
 
         $aFields['date_published']
-            ->setFieldset('Listing');
+            ->setTab('Listing');
 
         //  SEO
         $aFields['seo_title']
             ->setLabel('SEO Title')
-            ->setFieldset('SEO');
+            ->setTab('SEO');
 
         $aFields['seo_description']
             ->setLabel('SEO Description')
-            ->setFieldset('SEO');
+            ->setTab('SEO');
 
         $aFields['seo_meta']
             ->setLabel('SEO Meta')
-            ->setFieldset('SEO');
+            ->setTab('SEO');
 
         $aFields['seo_script']
             ->setLabel('SEO Script')
-            ->setFieldset('SEO');
+            ->setTab('SEO');
 
         //  Gallery
-        $aFields['images'] = (object) [
-            'key'        => 'images',
-            'label'      => 'Gallery',
-            'type'       => 'cdn_object_picker_multi',
-            'allow_null' => true,
-            'validation' => [],
-            'fieldset'   => 'Gallery',
-        ];
+        /** @var Field $images */
+        $images = Factory::factory('ModelField');
+        $aFields['images'] = $images
+            ->setKey('images')
+            ->setLabel('Gallery')
+            ->setType('cdn_object_picker_multi')
+            ->setAllowNull(true)
+            ->setTab('Gallery');
 
         return $aFields;
     }

@@ -37,19 +37,19 @@ class Category extends Base
 
         $aFields['seo_title']
             ->setLabel('SEO Title')
-            ->setFieldset('SEO');
+            ->setTab('SEO');
 
         $aFields['seo_description']
             ->setLabel('SEO Description')
-            ->setFieldset('SEO');
+            ->setTab('SEO');
 
         $aFields['seo_meta']
             ->setLabel('SEO Meta')
-            ->setFieldset('SEO');
+            ->setTab('SEO');
 
         $aFields['seo_script']
             ->setLabel('SEO Script')
-            ->setFieldset('SEO');
+            ->setTab('SEO');
 
         return $aFields;
     }
